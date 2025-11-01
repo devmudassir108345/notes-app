@@ -1,0 +1,527 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.form-container {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  max-width: 680px;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  transition: all 0.3s ease-out;
+  opacity: 1;
+  visibility: visible;
+  z-index: 9999;
+}
+
+.form-container-hidden {
+  /* opacity: 0;
+  visibility: hidden; */
+  transform: translate(-50%, -50%) scale(0);
+}
+
+/* Bounce (pop) animation */
+
+.form-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 32px;
+  letter-spacing: -0.5px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.form-label.required::after {
+  content: " *";
+  color: #ef4444;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #1e293b;
+  background: #f8fafc;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.form-input::placeholder {
+  color: #94a3b8;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-input:hover {
+  border-color: #cbd5e1;
+}
+
+/* Category Radio Buttons */
+.category-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.radio-wrapper {
+  position: relative;
+}
+
+.radio-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  cursor: pointer;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  background: white;
+  transition: all 0.3s ease;
+  user-select: none;
+  position: relative;
+}
+
+.radio-label:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.radio-label:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+}
+
+/* Custom radio button circle */
+.radio-circle {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.radio-circle::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+/* Checked state */
+.radio-input:checked + .radio-label {
+  border-color: currentColor;
+  background: white;
+  font-weight: 600;
+}
+
+.radio-input:checked + .radio-label .radio-circle {
+  border-color: currentColor;
+  background: currentColor;
+}
+
+.radio-input:checked + .radio-label .radio-circle::after {
+  background: white;
+  animation: scale-in 0.3s ease;
+}
+
+/* Category-specific colors */
+.radio-emergency {
+  color: #dc2626;
+}
+
+.radio-emergency:hover {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.radio-important {
+  color: #ea580c;
+}
+
+.radio-important:hover {
+  border-color: #fed7aa;
+  background: #fffbeb;
+}
+
+.radio-urgent {
+  color: #1e40af;
+}
+
+.radio-urgent:hover {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+.radio-no-rush {
+  color: #64748b;
+}
+
+.radio-no-rush:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+/* Button group */
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: #1e293b;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0f172a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.2);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.1);
+}
+
+.btn-secondary {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(220, 38, 38, 0.2);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+.btn-delete{
+  background-color: rgb(187, 4, 4);
+  color: white;
+}
+/* Animations */
+@keyframes scale-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .form-container {
+    padding: 24px;
+  }
+
+  .form-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .category-group {
+    gap: 10px;
+  }
+
+  .radio-label {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  /* max-width: 900px; */
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+/* Left Control Buttons */
+.left-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.control-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background-color: #ffffff;
+  color: #333;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+  background-color: #e2e2e2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.control-btn:active {
+  scale: 0.8;
+}
+
+/* Card Stack */
+.card-stack-wrapper {
+  position: relative;
+  width: 480px;
+  height: 349px;
+}
+
+.card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 32px;
+  transition: all 0.3s ease;
+}
+
+/* Card layering with stacked effect */
+.card:nth-child(3) {
+  z-index: 30;
+  transform: translateY(0) scale(1);
+}
+
+.card:nth-child(2) {
+  z-index: 20;
+  transform: translateY(20px) scale(0.97);
+  opacity: 0.95;
+}
+
+.card:nth-child(1) {
+  z-index: 10;
+  transform: translateY(40px) scale(0.94);
+  opacity: 0.9;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 24px;
+}
+
+/* Profile Header */
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.profile-image {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.2;
+  margin-top: 4px;
+}
+
+/* Profile Info */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-grow: 1;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-label {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-call {
+  background-color: #000;
+  color: white;
+}
+
+.btn-call:hover {
+  background-color: #1a1a1a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-message {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.btn-message:hover {
+  background-color: #e0e0e0;
+}
+
+/* Right Color Dots */
+.right-colors {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.color-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.color-dot:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    gap: 40px;
+    height: auto;
+  }
+
+  .card-stack-wrapper {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .left-controls,
+  .right-colors {
+    flex-direction: row;
+    justify-content: center;
+  }
+}

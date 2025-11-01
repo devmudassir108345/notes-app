@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Call Form</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <!-- Left Controls -->
+    <div class="left-controls">
+      <button class="control-btn btn-add">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+      <button class="control-btn btn-next">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+      <button class="control-btn btn-pre">
+        <i class="fa-solid fa-arrow-down"></i>
+      </button>
+    </div>
+
+    <!-- Card Stack Container -->
+    <div class="card-stack-wrapper">
+      <!-- Card 3 (Back) -->
+      <div class="card">
+        <div class="card-content">
+          <!-- Profile Header -->
+          <div class="profile-header">
+            <img src="https://images.unsplash.com/photo-1761522001036-dc4a66722464?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxOXx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=60&w=500" alt="John Doe" class="profile-image" />
+            <h2 class="profile-name">John Doe</h2>
+          </div>
+
+          <!-- Profile Info -->
+          <div class="profile-info">
+            <div class="info-row">
+              <span class="info-label">Home town</span>
+              <span class="info-value">New York</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Purpose</span>
+              <span class="info-value">Business</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button class="btn btn-call">☎ Call</button>
+            <button class="btn btn-message">Message</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <!-- Profile Header -->
+          <div class="profile-header">
+            <img
+              src="https://images.unsplash.com/photo-1761246969211-4757c50faf45?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzfHx8ZW58MHx8fHx8&auto=format&fit=crop&q=60&w=500"
+              alt="John Doe" class="profile-image" />
+            <h2 class="profile-name">John Doe</h2>
+          </div>
+
+          <!-- Profile Info -->
+          <div class="profile-info">
+            <div class="info-row">
+              <span class="info-label">Home town</span>
+              <span class="info-value">New York</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Purpose</span>
+              <span class="info-value">Business</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button class="btn btn-call">☎ Call</button>
+            <button class="btn btn-message">Message</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <!-- Profile Header -->
+          <div class="profile-header">
+            <img
+              src="https://plus.unsplash.com/premium_photo-1760441770990-04d7cf3e9f6d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxfHx8ZW58MHx8fHx8&auto=format&fit=crop&q=60&w=500"
+              alt="John Doe" class="profile-image" />
+            <h2 class="profile-name">John Doe</h2>
+          </div>
+
+          <!-- Profile Info -->
+          <div class="profile-info">
+            <div class="info-row">
+              <span class="info-label">Home town</span>
+              <span class="info-value">New York</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Purpose</span>
+              <span class="info-value">Business</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button class="btn btn-call">☎ Call</button>
+            <button class="btn btn-message">Message</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- Right Color Dots -->
+    <div class="right-colors">
+      <div class="color-dot" style="background-color: #000000"></div>
+      <div class="color-dot" style="background-color: #8b5cf6"></div>
+      <div class="color-dot" style="background-color: #ff9500"></div>
+      <div class="color-dot" style="background-color: #14b8a6"></div>
+    </div>
+  </main>
+
+  <div class="form-container form-container-hidden">
+    <h1 class="form-title">New Call</h1>
+
+    <form id="callForm">
+      <!-- Image URL -->
+      <div class="form-group">
+        <label class="form-label required">Image URL</label>
+        <input type="url" class="form-input" placeholder="https://example.com/photo.jpg"  /> 
+      </div>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label class="form-label required">Full Name</label>
+        <input type="text" class="form-input" placeholder="Enter full name" required />
+      </div>
+
+      <!-- Home Town -->
+      <div class="form-group">
+        <label class="form-label">Home Town</label>
+        <input type="text" class="form-input" placeholder="Enter home town" />
+      </div>
+
+      <!-- Purpose -->
+      <div class="form-group">
+        <label class="form-label">Purpose</label>
+        <input type="text" class="form-input" placeholder="e.g., Quick appointment note" />
+      </div>
+
+      <!-- Category -->
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <div class="category-group">
+          <div class="radio-wrapper">
+            <input type="radio" id="emergency" name="category" value="emergency" class="radio-input" />
+            <label for="emergency" class="radio-label radio-emergency">
+              <span class="radio-circle"></span>
+              Emergency
+            </label>
+          </div>
+
+          <div class="radio-wrapper">
+            <input type="radio" id="important" name="category" value="important" class="radio-input" />
+            <label for="important" class="radio-label radio-important">
+              <span class="radio-circle"></span>
+              Important
+            </label>
+          </div>
+
+          <div class="radio-wrapper">
+            <input type="radio" id="urgent" name="category" value="urgent" class="radio-input" />
+            <label for="urgent" class="radio-label radio-urgent">
+              <span class="radio-circle"></span>
+              Urgent
+            </label>
+          </div>
+
+          <div class="radio-wrapper">
+            <input type="radio" id="no-rush" name="category" value="no-rush" class="radio-input" />
+            <label for="no-rush" class="radio-label radio-no-rush">
+              <span class="radio-circle"></span>
+              No Rush
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">Create Note</button>
+        <button type="reset" class="btn btn-secondary btn-close">
+          Close
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
